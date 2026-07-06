@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BD EARNING ZONE | Premium Account Marketplace</title>
+    <meta name="description" content="Secure marketplace to buy and sell Gmail, Facebook, and Instagram accounts.">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="BD EARNING ZONE">
+    <meta property="og:description" content="Trusted Account Marketplace in Bangladesh">
+    <meta property="og:image" content="1783271918104.png">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #f43f5e;
+            --bg-dark: #0f172a;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --success: #22c55e;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, #1e1b4b, #0f172a);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- UI Components --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            object-fit: cover;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+            font-size: 1.2rem;
+        }
+
+        .notification-badge {
+            position: relative;
+        }
+
+        .badge-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent);
+            font-size: 0.6rem;
+            padding: 2px 5px;
+            border-radius: 50%;
+        }
+
+        /* --- Layout --- */
+        main {
+            padding: 20px;
+            padding-bottom: 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Auth Section --- */
+        .auth-container {
+            max-width: 400px;
+            margin: 40px auto;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0,0,0,0.2);
+            color: white;
+            outline: none;
+        }
+
+        /* --- Marketplace UI --- */
+        .search-bar {
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+        }
+
+        .search-bar input {
+            padding-left: 45px !important;
+        }
+
+        .category-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 15px;
+            scrollbar-width: none;
+        }
+
+        .cat-chip {
+            white-space: nowrap;
+            padding: 8px 20px;
+            border-radius: 20px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+        }
+
+        .cat-chip.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .account-card {
+            background: var(--glass);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        .card-header {
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        .price-tag {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        /* --- Wallet & Dashboard --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-card h3 {
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        /* --- Bottom Nav --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px;
+            border-top: 1px solid var(--glass-border);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.7rem;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item i {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 2px;
+        }
+
+        /* --- Floating Telegram --- */
+        .floating-tg {
+            position: fixed;
+            bottom: 85px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: #0088cc;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 999;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* --- Toast Notification --- */
+        #toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            z-index: 2000;
+            transform: translateX(150%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        #toast.show { transform: translateX(0); }
+
+        /* --- Hero --- */
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Skeleton Loader --- */
+        .skeleton {
+            background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .market-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Component -->
+    <div id="toast"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container" onclick="showPage('home')">
+            <img src="1783271918104.png" alt="Logo" class="logo-img" onerror="this.src='https://via.placeholder.com/50'">
+            <span style="font-weight: 700; font-size: 1.1rem; letter-spacing: -0.5px;">BD EARNING ZONE</span>
+        </div>
+        <div class="nav-icons">
+            <div class="notification-badge" onclick="showPage('support')">
+                <i class="fa-regular fa-bell"></i>
+                <span class="badge-count">2</span>
+            </div>
+            <i class="fa-solid fa-moon" id="theme-toggle"></i>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- HOME PAGE -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h1>Trusted Digital Assets Marketplace</h1>
+                <p style="color: var(--text-dim); margin: 15px 0 25px;">Buy and Sell verified Gmail, Facebook, and Instagram accounts instantly.</p>
+                <button class="btn-gradient" onclick="showPage('marketplace')">Explore Store <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <div class="stats-grid" style="margin-top: 30px;">
+                <div class="glass-card stat-card">
+                    <i class="fa-solid fa-users-check" style="color: var(--primary)"></i>
+                    <h3 id="stat-users">1.2K+</h3>
+                    <p class="stat-label">Active Users</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <i class="fa-solid fa-shield-halved" style="color: var(--success)"></i>
+                    <h3 id="stat-sales">5K+</h3>
+                    <p class="stat-label">Successful Sales</p>
+                </div>
+            </div>
+
+            <h2 style="margin: 30px 0 20px;">Featured Listings</h2>
+            <div class="market-grid" id="featured-listings">
+                <!-- Skeleton placeholders -->
+                <div class="account-card skeleton" style="height: 250px;"></div>
+                <div class="account-card skeleton" style="height: 250px;"></div>
+            </div>
+        </section>
+
+        <!-- MARKETPLACE PAGE -->
+        <section id="marketplace" class="page">
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search account type or region..." class="glass-card" style="width: 100%; border-radius: 12px; padding: 12px 12px 12px 45px;">
+            </div>
+
+            <div class="category-scroll">
+                <div class="cat-chip active" onclick="filterMarket('all')">All</div>
+                <div class="cat-chip" onclick="filterMarket('gmail')">Gmail</div>
+                <div class="cat-chip" onclick="filterMarket('facebook')">Facebook</div>
+                <div class="cat-chip" onclick="filterMarket('instagram')">Instagram</div>
+            </div>
+
+            <div class="market-grid" id="market-container">
+                <!-- Market items will be injected here -->
+            </div>
+        </section>
+
+        <!-- SELL ACCOUNT PAGE -->
+        <section id="sell" class="page">
+            <div class="glass-card">
+                <h2>Sell Your Account</h2>
+                <p id="sell-notice" style="color: var(--accent); margin-bottom: 20px; font-size: 0.9rem;"></p>
+                
+                <form id="sell-form">
+                    <div class="form-group">
+                        <label>Account Category</label>
+                        <select id="acc-category" required>
+                            <option value="gmail">Gmail</option>
+                            <option value="facebook">Facebook</option>
+                            <option value="instagram">Instagram</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Account Age / Creation Date</label>
+                        <input type="text" id="acc-age" placeholder="e.g., 2018 Created" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price (BDT)</label>
+                        <input type="number" id="acc-price" placeholder="Enter Price" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description (Recovery Info, Country, etc.)</label>
+                        <textarea id="acc-desc" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-gradient" style="width: 100%;">Post Listing</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- WALLET PAGE -->
+        <section id="wallet" class="page">
+            <div class="glass-card" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); margin-bottom: 25px; text-align: center;">
+                <p style="opacity: 0.9;">Available Balance</p>
+                <h1 style="font-size: 3rem;">৳ <span id="user-balance">0.00</span></h1>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn-gradient" style="flex: 1; background: rgba(255,255,255,0.2);" onclick="showModal('deposit-modal')">Deposit</button>
+                    <button class="btn-gradient" style="flex: 1; background: rgba(255,255,255,0.2);" onclick="showModal('withdraw-modal')">Withdraw</button>
+                </div>
+            </div>
+
+            <h3>Recent Transactions</h3>
+            <div id="transaction-history" style="margin-top: 15px;">
+                <p style="color: var(--text-dim); text-align: center;">No transactions found.</p>
+            </div>
+        </section>
+
+        <!-- DASHBOARD / PROFILE PAGE -->
+        <section id="profile" class="page">
+            <div class="glass-card" style="text-align: center; margin-bottom: 20px;">
+                <div id="profile-avatar" style="width: 80px; height: 80px; background: var(--primary); border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">U</div>
+                <h2 id="profile-name">Guest User</h2>
+                <p id="profile-email" style="color: var(--text-dim); font-size: 0.9rem;"></p>
+                <button class="btn-gradient" style="margin-top: 15px; padding: 8px 15px; font-size: 0.8rem;" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="glass-card" style="margin-bottom: 20px;">
+                <h4>Refer & Earn</h4>
+                <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 10px;">Share your link and earn 5% of their first deposit.</p>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="refer-link" value="https://bdearning.zone/ref=USER" readonly class="glass-card" style="flex: 1; padding: 8px; font-size: 0.8rem;">
+                    <button class="btn-gradient" onclick="copyReferLink()"><i class="fa-solid fa-copy"></i></button>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 15px; font-size: 0.9rem;">
+                    <span>Total Referrals: <b id="refer-count">0</b></span>
+                    <span>Earnings: <b id="refer-earn">৳ 0</b></span>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <div onclick="showPage('marketplace')" style="cursor:pointer; display: flex; justify-content: space-between; align-items: center;">
+                        <span><i class="fa-solid fa-box-open" style="margin-right: 10px;"></i> My Orders</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div onclick="window.open('https://t.me/+ndUH04HM9Tk4MGRl')" style="cursor:pointer; display: flex; justify-content: space-between; align-items: center;">
+                        <span><i class="fa-solid fa-headset" style="margin-right: 10px;"></i> Support Center</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AUTH PAGES -->
+        <section id="auth-login" class="page">
+            <div class="auth-container glass-card">
+                <h2 style="margin-bottom: 20px;">Welcome Back</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="login-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-pass" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-gradient" style="width: 100%;">Sign In</button>
+                </form>
+                <p style="margin-top: 20px; text-align: center; color: var(--text-dim); font-size: 0.9rem;">
+                    Don't have an account? <span onclick="showPage('auth-reg')" style="color: var(--primary); cursor: pointer;">Register</span>
+                </p>
+            </div>
+        </section>
+
+        <section id="auth-reg" class="page">
+            <div class="auth-container glass-card">
+                <h2 style="margin-bottom: 20px;">Create Account</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="reg-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="reg-email" placeholder="email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="reg-pass" placeholder="Min. 6 characters" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Referral Code (Optional)</label>
+                        <input type="text" id="reg-ref" placeholder="123456">
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" style="width: auto;" required>
+                        <span style="font-size: 0.8rem; color: var(--text-dim);">I agree to Terms & Conditions</span>
+                    </div>
+                    <button type="submit" class="btn-gradient" style="width: 100%;">Register</button>
+                </form>
+                <p style="margin-top: 20px; text-align: center; color: var(--text-dim); font-size: 0.9rem;">
+                    Already registered? <span onclick="showPage('auth-login')" style="color: var(--primary); cursor: pointer;">Login</span>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Deposit Modal -->
+    <div id="deposit-modal" class="page" style="position: fixed; top:0; left:0; width:100%; height:100%; z-index:2000; background: rgba(0,0,0,0.9); padding: 30px;">
+        <div class="glass-card" style="max-width: 400px; margin: 0 auto;">
+            <div style="display:flex; justify-content:space-between; margin-bottom: 20px;">
+                <h3>Deposit Money</h3>
+                <i class="fa-solid fa-xmark" onclick="hideModal('deposit-modal')" style="cursor:pointer;"></i>
+            </div>
+            <p style="font-size: 0.9rem; margin-bottom: 15px;">Send Money to the Nagad Personal Number below:</p>
+            <div class="glass-card" style="background: rgba(255,255,255,0.05); margin-bottom: 20px; text-align: center;">
+                <p style="font-size: 0.8rem; color: var(--text-dim);">Nagad (Personal)</p>
+                <h3 style="color: var(--warning);">01991923385</h3>
+            </div>
+            <form id="deposit-form">
+                <div class="form-group">
+                    <label>Amount (Min. 50 BDT)</label>
+                    <input type="number" min="50" id="dep-amount" placeholder="100" required>
+                </div>
+                <div class="form-group">
+                    <label>Transaction ID</label>
+                    <input type="text" id="dep-trx" placeholder="8N6X..." required>
+                </div>
+                <button type="submit" class="btn-gradient" style="width: 100%;">Submit Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Withdraw Modal -->
+    <div id="withdraw-modal" class="page" style="position: fixed; top:0; left:0; width:100%; height:100%; z-index:2000; background: rgba(0,0,0,0.9); padding: 30px;">
+        <div class="glass-card" style="max-width: 400px; margin: 0 auto;">
+            <div style="display:flex; justify-content:space-between; margin-bottom: 20px;">
+                <h3>Withdraw Funds</h3>
+                <i class="fa-solid fa-xmark" onclick="hideModal('withdraw-modal')" style="cursor:pointer;"></i>
+            </div>
+            <form id="withdraw-form">
+                <div class="form-group">
+                    <label>Method</label>
+                    <select id="wit-method">
+                        <option value="bkash">bKash</option>
+                        <option value="nagad">Nagad</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Number</label>
+                    <input type="tel" id="wit-num" placeholder="01XXX..." required>
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="wit-amount" placeholder="Min 100" required>
+                </div>
+                <button type="submit" class="btn-gradient" style="width: 100%;">Request Withdrawal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <a class="nav-item active" onclick="showPage('home')">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+        <a class="nav-item" onclick="showPage('marketplace')">
+            <i class="fa-solid fa-store"></i>
+            Market
+        </a>
+        <a class="nav-item" onclick="showPage('sell')">
+            <i class="fa-solid fa-circle-plus" style="font-size: 1.8rem; margin-top: -10px; color: var(--primary);"></i>
+            Sell
+        </a>
+        <a class="nav-item" onclick="showPage('wallet')">
+            <i class="fa-solid fa-wallet"></i>
+            Wallet
+        </a>
+        <a class="nav-item" onclick="showPage('profile')">
+            <i class="fa-solid fa-user"></i>
+            Profile
+        </a>
+    </nav>
+
+    <!-- Floating TG -->
+    <a href="https://t.me/+ndUH04HM9Tk4MGRl" target="_blank" class="floating-tg">
+        <i class="fa-brands fa-telegram" style="font-size: 1.8rem;"></i>
+    </a>
+
+    <!-- --- SCRIPTS (Firebase v12.15.0) --- -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-analytics.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+        import { getDatabase, ref, set, get, update, push, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCt3Yf4Tpr-_dpb4RiE5hWCklU__fI4ooA",
+            authDomain: "bd-earning-zone-fb1ef.firebaseapp.com",
+            databaseURL: "https://bd-earning-zone-fb1ef-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "bd-earning-zone-fb1ef",
+            storageBucket: "bd-earning-zone-fb1ef.firebasestorage.app",
+            messagingSenderId: "365834689886",
+            appId: "1:365834689886:web:218e50430ab9c18d6383cf",
+            measurementId: "G-KEHZKXPDQV"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+
+        // --- Core App Logic (Maintained) ---
+        let currentUser = null;
+        let userBalance = 0;
+
+        window.showPage = (pageId) => {
+            const protectedPages = ['sell', 'wallet', 'profile'];
+            if (protectedPages.includes(pageId) && !currentUser) {
+                showPage('auth-login');
+                notify("Please login first!", "warning");
+                return;
+            }
+
+            if (pageId === 'sell' && userBalance < 50) {
+                document.getElementById('sell-notice').innerText = "Minimum 50 BDT Deposit Required Before Selling Accounts.";
+                document.getElementById('sell-form').style.opacity = "0.3";
+                document.getElementById('sell-form').style.pointerEvents = "none";
+            } else if (pageId === 'sell') {
+                document.getElementById('sell-notice').innerText = "Sell your accounts securely.";
+                document.getElementById('sell-form').style.opacity = "1";
+                document.getElementById('sell-form').style.pointerEvents = "all";
+            }
+
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if(item.innerText.toLowerCase().includes(pageId === 'auth-login' ? 'profile' : pageId)) {
+                    item.classList.add('active');
+                }
+            });
+            window.scrollTo(0,0);
+        };
+
+        window.showModal = (id) => document.getElementById(id).classList.add('active');
+        window.hideModal = (id) => document.getElementById(id).classList.remove('active');
+
+        const notify = (msg, type = "info") => {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.background = type === "success" ? "#22c55e" : type === "warning" ? "#f59e0b" : "#6366f1";
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        };
+
+        // Auth Listeners & Forms
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (user) {
+                onValue(ref(db, 'users/' + user.uid), (snapshot) => {
+                    const data = snapshot.val();
+                    if (data) {
+                        userBalance = data.balance || 0;
+                        document.getElementById('user-balance').innerText = userBalance.toFixed(2);
+                        document.getElementById('profile-name').innerText = data.name;
+                        document.getElementById('profile-email').innerText = data.email;
+                        document.getElementById('refer-link').value = "https://bdearning.zone/?ref=" + data.referralCode;
+                        document.getElementById('profile-avatar').innerText = data.name.charAt(0);
+                    }
+                });
+            } else {
+                userBalance = 0;
+            }
+        });
+
+        document.getElementById('register-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const pass = document.getElementById('reg-pass').value;
+            const refCode = document.getElementById('reg-ref').value;
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
+                const uid = userCredential.user.uid;
+                const myRef = Math.random().toString(36).substring(7).toUpperCase();
+                await set(ref(db, 'users/' + uid), {
+                    name, email, balance: 0, referralCode: myRef, referredBy: refCode || 'none', joins: Date.now()
+                });
+                notify("Registration Successful!", "success");
+                showPage('home');
+            } catch (err) { notify(err.message, "error"); }
+        };
+
+        document.getElementById('login-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-pass').value;
+            try {
+                await signInWithEmailAndPassword(auth, email, pass);
+                notify("Welcome Back!", "success");
+                showPage('home');
+            } catch (err) { notify("Invalid credentials!", "error"); }
+        };
+
+        window.logout = () => { signOut(auth); notify("Logged out"); showPage('home'); };
+
+        // Market Load
+        const loadMarket = () => {
+            onValue(ref(db, 'listings'), (snapshot) => {
+                const container = document.getElementById('market-container');
+                const featured = document.getElementById('featured-listings');
+                container.innerHTML = ""; featured.innerHTML = "";
+                const data = snapshot.val();
+                if(!data) { container.innerHTML = "<p>No accounts for sale yet.</p>"; return; }
+                Object.keys(data).forEach(key => {
+                    const item = data[key];
+                    const card = `<div class="account-card"><div class="card-header"><span style="text-transform: capitalize; font-weight: 600;"><i class="fa-brands fa-${item.category}"></i> ${item.category}</span></div><div class="card-body"><p>Age: ${item.age}</p><p>${item.desc.substring(0, 50)}...</p><div style="display: flex; justify-content: space-between; align-items: center;"><span class="price-tag">৳${item.price}</span><button class="btn-gradient" onclick="buyItem('${key}', ${item.price})">Buy Now</button></div></div></div>`;
+                    container.innerHTML += card; featured.innerHTML += card;
+                });
+            });
+        };
+        loadMarket();
+
+        document.getElementById('deposit-form').onsubmit = async (e) => {
+            e.preventDefault();
+            await push(ref(db, 'deposits'), {
+                uid: currentUser.uid, amount: parseFloat(document.getElementById('dep-amount').value),
+                trxid: document.getElementById('dep-trx').value, status: 'pending', date: Date.now()
+            });
+            notify("Deposit request submitted!", "success"); hideModal('deposit-modal');
+        };
+
+        window.copyReferLink = () => {
+            const link = document.getElementById('refer-link'); link.select();
+            document.execCommand('copy'); notify("Link copied!");
+        };
+    </script>
+</body>
+</html>
